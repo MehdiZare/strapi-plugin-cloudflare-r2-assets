@@ -18,7 +18,7 @@ concurrency:
 jobs:
   validate:
     name: Validate (Node ${{ matrix.node-version }})
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-default
     strategy:
       fail-fast: false
       matrix:
@@ -66,7 +66,7 @@ jobs:
 
   audit-visibility:
     name: Audit Visibility (Full Graph)
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-default
     continue-on-error: true
     steps:
       - name: Checkout
@@ -90,7 +90,7 @@ jobs:
 
   strapi-build:
     name: Strapi Build
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-default
     env:
       APP_KEYS: test-key-1,test-key-2
       API_TOKEN_SALT: test-api-token-salt
@@ -226,7 +226,7 @@ jobs:
 
   ci-expected:
     name: CI Expected
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-default
     needs:
       - validate
       - strapi-build

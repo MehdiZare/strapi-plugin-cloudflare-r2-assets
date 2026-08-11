@@ -20,7 +20,7 @@ jobs:
           || contains(github.event.pull_request.labels.*.name, 'release:minor')
           || contains(github.event.pull_request.labels.*.name, 'release:major'))
       && !startsWith(github.event.pull_request.head.ref, 'release/')
-    runs-on: ubuntu-latest
+    runs-on: namespace-profile-default
     steps:
       - name: Checkout merged PR commit
         uses: actions/checkout@v6.0.2
